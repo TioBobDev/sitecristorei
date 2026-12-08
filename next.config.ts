@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      {
+        // Mantém funcionando os links antigos já compartilhados
+        source: "/seja-um-benfeitor",
+        destination: "https://cristoreidouniverso.dompay.com.br",
+        statusCode: 301,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

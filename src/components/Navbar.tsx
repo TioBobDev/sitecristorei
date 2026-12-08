@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { signOut } from 'next-auth/react';
+import { BENFEITOR_URL, AREA_ASSOCIADO_URL } from '@/lib/external-links';
 
 interface NavbarProps {
   categories: { id: string; name: string; slug: string }[];
@@ -114,14 +115,12 @@ export function Navbar({ categories, siteSettings, session }: NavbarProps) {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Link
-              href="/seja-um-benfeitor"
-              className={`text-sm font-medium transition hover:text-secondary ${
-                isActive('/seja-um-benfeitor') ? 'text-secondary font-semibold' : 'text-foreground/85'
-              }`}
+            <a
+              href={BENFEITOR_URL}
+              className="text-sm font-medium transition hover:text-secondary text-foreground/85"
             >
               Seja um Benfeitor
-            </Link>
+            </a>
             <Link
               href="/contato"
               className={`text-sm font-medium transition hover:text-secondary ${
@@ -137,7 +136,7 @@ export function Navbar({ categories, siteSettings, session }: NavbarProps) {
             <Button
               variant="outline"
               size="sm"
-              render={<Link href="/seja-um-benfeitor" />}
+              render={<a href={BENFEITOR_URL} />}
               className="gap-2 border-secondary text-secondary hover:bg-secondary hover:text-ouro-bianco transition font-semibold cursor-pointer"
             >
               <Heart className="h-4 w-4 fill-current" />
@@ -175,7 +174,7 @@ export function Navbar({ categories, siteSettings, session }: NavbarProps) {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button render={<Link href="/login" />} variant="ghost" size="sm" className="gap-2 text-primary dark:text-primary-foreground hover:text-secondary cursor-pointer">
+              <Button render={<a href={AREA_ASSOCIADO_URL} />} variant="ghost" size="sm" className="gap-2 text-primary dark:text-primary-foreground hover:text-secondary cursor-pointer">
                 <Shield className="h-4 w-4" /> Área do Associado
               </Button>
             )}
@@ -227,7 +226,7 @@ export function Navbar({ categories, siteSettings, session }: NavbarProps) {
             <Button
               variant="outline"
               size="icon"
-              render={<Link href="/seja-um-benfeitor" />}
+              render={<a href={BENFEITOR_URL} />}
               className="border-secondary text-secondary hover:bg-secondary hover:text-ouro-bianco cursor-pointer"
             >
               <Heart className="h-4 w-4 fill-current" />
@@ -283,15 +282,13 @@ export function Navbar({ categories, siteSettings, session }: NavbarProps) {
                 )}
               </div>
 
-              <Link
-                href="/seja-um-benfeitor"
+              <a
+                href={BENFEITOR_URL}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`text-left text-base font-semibold ${
-                  isActive('/seja-um-benfeitor') ? 'text-secondary font-semibold' : 'text-foreground'
-                }`}
+                className="text-left text-base font-semibold text-foreground"
               >
                 Seja um Benfeitor
-              </Link>
+              </a>
 
               <Link
                 href="/contato"
@@ -332,7 +329,7 @@ export function Navbar({ categories, siteSettings, session }: NavbarProps) {
                   </Button>
                 </div>
               ) : (
-                <Button render={<Link href="/login" onClick={() => setMobileMenuOpen(false)} />} variant="outline" className="w-full justify-center border-primary text-primary dark:text-primary-foreground dark:border-border cursor-pointer">
+                <Button render={<a href={AREA_ASSOCIADO_URL} onClick={() => setMobileMenuOpen(false)} />} variant="outline" className="w-full justify-center border-primary text-primary dark:text-primary-foreground dark:border-border cursor-pointer">
                   <Shield className="h-4 w-4 mr-2" /> Área do Associado
                 </Button>
               )}

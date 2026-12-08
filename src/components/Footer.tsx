@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Facebook, Instagram, Youtube, Mail, Phone, MapPin, Heart } from 'lucide-react';
 import { ClientImage } from './ClientImage';
+import { BENFEITOR_URL, AREA_ASSOCIADO_URL } from '@/lib/external-links';
 
 interface FooterProps {
   siteSettings: any;
@@ -84,7 +85,7 @@ export function Footer({ siteSettings }: FooterProps) {
               <Link href="/contato" className="hover:text-ouro transition">Contato</Link>
             </li>
             <li>
-              <Link href="/login" className="hover:text-ouro transition">Área do Associado</Link>
+              <a href={AREA_ASSOCIADO_URL} className="hover:text-ouro transition">Área do Associado</a>
             </li>
           </ul>
         </div>
@@ -96,13 +97,13 @@ export function Footer({ siteSettings }: FooterProps) {
             Faça parte do Exército de Cristo Rei ajudando nossos projetos sociais recorrentes como informática, música e pilates.
           </p>
           <div>
-            <Link
-              href="/seja-um-benfeitor"
+            <a
+              href={BENFEITOR_URL}
               className="inline-flex items-center gap-2 text-sm font-bold text-ouro hover:underline"
             >
               <Heart className="h-4 w-4 fill-current" />
               Quero me alistar agora
-            </Link>
+            </a>
           </div>
         </div>
 

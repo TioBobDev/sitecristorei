@@ -16,8 +16,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Shield, ChevronRight, Copy, Check, Heart, Award, Calendar } from 'lucide-react';
 import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
 import { registerBenefactor, createDonationForLoggedInUser } from '@/services/actions/user.actions';
+import { BENFEITOR_URL } from '@/lib/external-links';
 
 // Validador de CPF brasileiro
 function validateCPF(cpf: string) {
@@ -116,7 +116,6 @@ interface DonationModalProps {
 
 export function DonationModal({ open, onOpenChange }: DonationModalProps) {
   const { data: session } = useSession();
-  const router = useRouter();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedRank, setSelectedRank] = useState(
@@ -183,7 +182,7 @@ export function DonationModal({ open, onOpenChange }: DonationModalProps) {
     }
     setErrorMsg(null);
     handleClose();
-    router.push('/seja-um-benfeitor');
+    window.location.assign(BENFEITOR_URL);
   };
 
   const handleFormSubmit = async (values: FormValues) => {

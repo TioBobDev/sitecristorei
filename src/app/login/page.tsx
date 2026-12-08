@@ -11,6 +11,7 @@ import { Shield, Eye, EyeOff, Lock, Mail, ArrowLeft, Heart, User } from 'lucide-
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { BENFEITOR_URL } from '@/lib/external-links';
 
 const loginSchema = z.object({
   email: z.string().email('E-mail inválido'),
@@ -243,9 +244,9 @@ function LoginContent() {
         {activeTab === 'benfeitor' ? (
           <div className="text-center text-xs text-muted-foreground font-medium pt-2">
             Não é um benfeitor cadastrado?{' '}
-            <Link href="/seja-um-benfeitor" className="text-secondary hover:underline font-bold cursor-pointer">
+            <a href={BENFEITOR_URL} className="text-secondary hover:underline font-bold cursor-pointer">
               Seja um Benfeitor
-            </Link>
+            </a>
           </div>
         ) : (
           <div className="text-center text-xs text-muted-foreground font-semibold italic pt-2">
